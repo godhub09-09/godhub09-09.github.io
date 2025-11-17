@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>자기소개 | 김민수</title>
+	<meta name="description" content="소프트웨어 개발자 김민수 자기소개 페이지">
+	<style>
+		:root {
+			/* Brittany Chiang inspired navy theme */
+			--bg: #0a192f;
+			--surface: #0d203d;
+			--text: #e6f1ff;
+			--muted: #a8b2d1;
+			--brand: #64ffda; /* teal accent */
+			--brand-2: #8892b0; /* secondary gray-blue */
+			--heading: #ccd6f6;
+			--border: rgba(100,255,218,0.15);
+			--shadow: 0 16px 40px rgba(2,12,27,.35);
+			--radius: 14px;
+			--section-gap: 80px;
+		}
+		:root.light {
+			--bg: #f7fafc;
+			--surface: #ffffff;
+			--text: #0f172a;
+			--muted: #4b556b;
+			--brand: #0ea5a5;
+			--brand-2: #334155;
+			--heading: #0b1324;
+			--border: rgba(14,165,165,.25);
+			--shadow: 0 14px 30px rgba(2, 6, 23, .10);
+		}
+		* { box-sizing: border-box; }
+		html, body { height: 100%; }
+		body {
+			margin: 0;
+			font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+			background: var(--bg);
+			color: var(--text);
+			line-height: 1.7;
+			letter-spacing: .1px;
+		}
+		a { color: var(--brand); text-decoration: none; }
+		a:hover { text-decoration: underline; }
+
+		/* Layout */
+		.page {
+			display: grid;
+			grid-template-columns: 300px 1fr;
+			gap: 40px;
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+		@media (max-width: 980px) {
+			.page { grid-template-columns: 1fr; gap: 0; padding: 0 20px; }
+		}
+
+		/* Sidebar */
+		.sidebar {
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			padding: 80px 0 40px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+		@media (max-width: 980px) {
+			.sidebar {
+				position: static;
+				height: auto;
+				padding: 28px 0 10px;
+				gap: 16px;
+			}
+		}
+		.me h1 {
+			margin: 0 0 6px;
+			font-size: 36px;
+			color: var(--heading);
+			letter-spacing: .3px;
+		}
+		.avatar-wrap {
+			position: relative;
+			width: 128px;
+			height: 128px;
+			border-radius: 50%;
+			padding: 4px;
+			background: linear-gradient(135deg, rgba(100,255,218,.6), rgba(136,146,176,.6));
+			box-shadow: var(--shadow);
+			margin-bottom: 16px;
+		}
+		@media (max-width: 980px) {
+			.avatar-wrap { width: 104px; height: 104px; }
+		}
+		.avatar-wrap img, .avatar-fallback {
+			width: 100%;
+			height: 100%;
+			border-radius: 50%;
+			display: block;
+			object-fit: cover;
+			background: var(--surface);
+		}
+		.avatar-fallback {
+			display: grid;
+			place-items: center;
+			font-weight: 800;
+			color: var(--brand);
+			letter-spacing: .6px;
+		}
+		.me .role {
+			color: var(--brand);
+			font-weight: 700;
+			margin: 0 0 12px;
+		}
+		.me .bio {
+			color: var(--muted);
+			margin: 0;
+		}
+		.side-nav {
+			display: grid;
+			gap: 8px;
+			margin-top: 24px;
+		}
+		.side-nav a {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			color: var(--brand-2);
+			padding: 6px 0;
+			border-left: 2px solid transparent;
+			padding-left: 10px;
+			font-weight: 600;
+		}
+		.side-nav a[aria-current="true"] {
+			color: var(--brand);
+			border-left-color: var(--brand);
+		}
+		.social {
+			display: flex;
+			gap: 12px;
+			align-items: center;
+		}
+		.social a {
+			display: inline-grid;
+			place-items: center;
+			width: 36px;
+			height: 36px;
+			border: 1px solid var(--border);
+			border-radius: 50%;
+			color: var(--brand);
+			background: rgba(100,255,218,.06);
+			box-shadow: var(--shadow);
+		}
+
+		/* Content */
+		main { padding: 80px 0; }
+		@media (max-width: 980px) { main { padding: 10px 0 40px; } }
+
+		.section {
+			max-width: 760px;
+			padding: 0 0 var(--section-gap);
+			border-bottom: 1px solid rgba(136,146,176,.18);
+			margin-bottom: var(--section-gap);
+		}
+		.section h2 {
+			margin: 0 0 10px;
+			font-size: 22px;
+			color: var(--brand);
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 1.6px;
+		}
+		.section .title {
+			display: flex;
+			align-items: baseline;
+			gap: 12px;
+			margin-bottom: 14px;
+		}
+		.section .num {
+			color: var(--brand);
+			font-weight: 800;
+			opacity: .8;
+		}
+		.section .h3 {
+			color: var(--heading);
+			font-size: 28px;
+			font-weight: 800;
+		}
+		.section p { margin: 10px 0 0; color: var(--muted); }
+		.grid-2 {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 18px;
+		}
+		@media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
+
+		blockquote {
+			margin: 10px 0 0;
+			padding: 14px 16px;
+			border-left: 4px solid var(--brand);
+			background: rgba(100,255,218,.06);
+			border-radius: 10px;
+		}
+
+		/* Utilities */
+		.btn {
+			border: 1px solid var(--border);
+			background: transparent;
+			color: var(--brand);
+			border-radius: 10px;
+			padding: 8px 12px;
+			cursor: pointer;
+		}
+		.kbd {
+			font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+			padding: 2px 6px;
+			border-radius: 6px;
+			border: 1px solid var(--border);
+			color: var(--brand-2);
+			background: rgba(136,146,176,.08);
+		}
+
+		/* Reveal animations */
+		.reveal {
+			opacity: 0;
+			transform: translateY(12px);
+			transition: opacity .6s ease, transform .6s ease;
+		}
+		.reveal.show {
+			opacity: 1;
+			transform: none;
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.reveal, .reveal.show { transition: none; transform: none; opacity: 1; }
+			html { scroll-behavior: auto; }
+		}
+	</style>
+</head>
+<body>
+	<div class="page">
+		<aside class="sidebar">
+			<div class="me">
+				<div class="avatar-wrap reveal">
+					<img id="profileImg" alt="김민수 프로필 사진" style="display:none;">
+					<div id="avatarFallback" class="avatar-fallback">KM</div>
+				</div>
+				<h1>김민수</h1>
+				<p class="role">Software Developer</p>
+				<p class="bio">사용자에게 가치 있는 서비스를 만드는 것을 좋아합니다.</p>
+				<nav class="side-nav" aria-label="섹션 내비게이션">
+					<a href="#about"><span class="num">01.</span> 소개</a>
+					<a href="#motivation"><span class="num">02.</span> 지원 동기</a>
+					<a href="#strengths"><span class="num">03.</span> 성격·장단점</a>
+					<a href="#credo"><span class="num">04.</span> 생활신조</a>
+					<a href="#experience"><span class="num">05.</span> 경험</a>
+					<a href="#vision"><span class="num">06.</span> 포부</a>
+				</nav>
+			</div>
+			<div class="social">
+				<a href="#" aria-label="GitHub" title="GitHub">GH</a>
+				<a href="#" aria-label="LinkedIn" title="LinkedIn">in</a>
+				<button id="themeToggle" class="btn" aria-label="테마 전환">Theme</button>
+			</div>
+		</aside>
+
+		<main>
+			<section id="about" class="section reveal">
+				<div class="title">
+					<span class="num">01.</span>
+					<div class="h3">About</div>
+				</div>
+				<p>안녕하세요. 소프트웨어 개발자로서 사용자에게 가치 있는 서비스를 제공하고 싶은 김민수입니다. 컴퓨터공학 전공 후 2년간 스타트업에서 웹 개발 업무를 담당했습니다. 빠르게 변화하는 IT 업계에서 새로운 기술을 학습하고 적용하는 것에 흥미가 많고, 특히 사용자 경험을 개선하는 기술적 솔루션을 찾는 것을 좋아합니다.</p>
+			</section>
+
+			<section id="motivation" class="section reveal">
+				<div class="title">
+					<span class="num">02.</span>
+					<div class="h3">지원 동기</div>
+				</div>
+				<p>귀사는 혁신적인 기술력과 우수한 개발 문화로 업계에서 인정받고 있습니다. 이러한 환경에서 저의 기술적 역량을 더욱 발전시키고 의미 있는 프로젝트에 기여하고 싶습니다.</p>
+			</section>
+
+			<section id="strengths" class="section reveal">
+				<div class="title">
+					<span class="num">03.</span>
+					<div class="h3">성격의 장단점</div>
+				</div>
+				<div class="grid-2">
+					<div>
+						<h2>장점</h2>
+						<ul>
+							<li><b>꾸준한 학습 의지</b>: 새로운 기술 트렌드에 관심이 많아 온라인 강의 수강과 사이드 프로젝트를 꾸준히 진행합니다.</li>
+							<li><b>협업과 소통</b>: 다양한 직군과 원활히 소통하며 공동 목표 달성을 중요하게 생각합니다.</li>
+							<li><b>문제 해결 지향</b>: 복잡한 이슈에 직면했을 때 다양한 접근을 시도하여 해결책을 찾습니다.</li>
+						</ul>
+					</div>
+					<div>
+						<h2>단점</h2>
+						<ul>
+							<li><b>완벽주의 성향</b>: 때로는 일정에 영향을 줄 수 있어, 우선순위를 명확히 하고 적정 수준의 완성도를 목표로 개선 중입니다.</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section id="credo" class="section reveal">
+				<div class="title">
+					<span class="num">04.</span>
+					<div class="h3">생활신조</div>
+				</div>
+				<blockquote>“기술은 사람을 위해 존재한다”</blockquote>
+				<p>아무리 기술적으로 뛰어난 코드라도 실제 사용자에게 도움이 되지 않는다면 의미가 없다고 생각합니다. 사용자가 더 편리하고 효율적으로 업무를 처리하도록 돕는 것이 개발자의 사명이라고 믿습니다.</p>
+			</section>
+
+			<section id="experience" class="section reveal">
+				<div class="title">
+					<span class="num">05.</span>
+					<div class="h3">학창시절 경험 및 특이사항</div>
+				</div>
+				<p>교내 해커톤에서 <b>지역 상권 활성화 앱</b>을 개발하여 우수상을 수상했습니다. 팀장을 맡아 5명의 팀원과 함께 48시간 동안 React Native로 모바일 앱을 완성했습니다.</p>
+				<p>백엔드 API 설계부터 프론트엔드 구현까지 전 과정을 경험하며 풀스택 역량을 쌓았고, 팀원의 역량을 파악하여 업무를 효율적으로 분배하는 리더십을 발휘했습니다.</p>
+				<p>학회 활동을 통해 후배들에게 프로그래밍을 멘토링하며 복잡한 개념을 쉽게 설명하는 능력을 길렀고, 현재 코드 리뷰와 기술 공유에도 큰 도움이 되고 있습니다.</p>
+			</section>
+
+			<section id="vision" class="section reveal">
+				<div class="title">
+					<span class="num">06.</span>
+					<div class="h3">입사 후 포부</div>
+				</div>
+				<p>입사 후에는 귀사의 개발 문화와 코딩 컨벤션에 빠르게 적응하겠습니다. 단기적으로는 맡은 업무를 성실히 수행하며 비즈니스 도메인 이해도를 높이고 협업을 통해 개발 실력을 향상시키겠습니다.</p>
+				<p>중장기적으로는 <b>기술 리더</b>로 성장하여 주니어 개발자들을 멘토링하고, 새로운 기술 도입과 개발 프로세스 개선에 기여하겠습니다. 특히 <b>클라우드</b>와 <b>마이크로서비스 아키텍처</b> 전문성을 쌓아 서비스의 확장성과 안정성 향상에 기여하겠습니다.</p>
+			</section>
+		</main>
+	</div>
+
+	<script>
+		(function () {
+			const root = document.documentElement;
+			const btn = document.getElementById('themeToggle');
+			const KEY = 'intro-theme';
+			const img = document.getElementById('profileImg');
+			const avatarFallback = document.getElementById('avatarFallback');
+
+			function applyTheme(theme) {
+				if (theme === 'light') root.classList.add('light');
+				else root.classList.remove('light');
+			}
+
+			const saved = localStorage.getItem(KEY);
+			if (saved) applyTheme(saved);
+
+			if (btn) {
+				btn.addEventListener('click', function () {
+					const isLight = root.classList.toggle('light');
+					localStorage.setItem(KEY, isLight ? 'light' : 'dark');
+				});
+			}
+
+			// Smooth scroll for internal nav
+			document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+				a.addEventListener('click', function (e) {
+					const id = a.getAttribute('href');
+					if (!id || id === '#') return;
+					const target = document.querySelector(id);
+					if (!target) return;
+					e.preventDefault();
+					target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+					history.pushState(null, '', id);
+				});
+			});
+
+			// Reveal on view
+			const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			if (!prefersReduced && 'IntersectionObserver' in window) {
+				const io = new IntersectionObserver((entries) => {
+					entries.forEach((entry) => {
+						if (entry.isIntersecting) {
+							entry.target.classList.add('show');
+							io.unobserve(entry.target);
+						}
+					});
+				}, { threshold: 0.12 });
+				document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+			} else {
+				document.querySelectorAll('.reveal').forEach(el => el.classList.add('show'));
+			}
+
+			// Scroll spy for sidebar
+			const navLinks = Array.from(document.querySelectorAll('.side-nav a'));
+			const sections = navLinks.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+			if ('IntersectionObserver' in window) {
+				const spy = new IntersectionObserver((entries) => {
+					entries.forEach(entry => {
+						const id = '#' + entry.target.id;
+						const link = navLinks.find(a => a.getAttribute('href') === id);
+						if (link && entry.isIntersecting) {
+							navLinks.forEach(a => a.setAttribute('aria-current', 'false'));
+							link.setAttribute('aria-current', 'true');
+						}
+					});
+				}, { rootMargin: '-40% 0px -55% 0px' });
+				sections.forEach(sec => spy.observe(sec));
+			}
+
+			// Profile image loader: tries common filenames, shows initials fallback if missing
+			(function loadProfile() {
+				if (!img) return;
+				const urlParams = new URLSearchParams(location.search);
+				const override = urlParams.get('photo');
+				const candidates = override ? [override] : ['profile.jpg', 'profile.jpeg', 'profile.png', 'profile.webp'];
+				let loaded = false;
+				function tryNext(i) {
+					if (i >= candidates.length) return;
+					const test = new Image();
+					test.onload = function () {
+						img.src = test.src;
+						img.style.display = 'block';
+						if (avatarFallback) avatarFallback.style.display = 'none';
+						loaded = true;
+					};
+					test.onerror = function () {
+						if (!loaded) tryNext(i + 1);
+					};
+					test.src = candidates[i] + '?v=' + Date.now();
+				}
+				tryNext(0);
+			}());
+		}());
+	</script>
+</body>
+<!-- Inspired by the layout aesthetics of brittanychiang.com -->
+</html>
+
+
